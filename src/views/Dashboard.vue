@@ -14,11 +14,11 @@
         <template #header>
           <div class="flex justify-content-between align-items-center p-3">
             <h2 class="text-xl font-semibold m-0 text-900">Partner Score Card</h2>
-            <Button icon="pi pi-ellipsis-h" text rounded class="text-600" />
+           
           </div>
         </template>
         <template #content>
-          <div class="grid">
+          <div class="grid" style="margin-top: -2.5rem;">
             <div v-for="metric in metrics" :key="metric.title" class="col-12 md:col-6 lg:col-4 xl:col">
               <Card class="h-full cursor-pointer hover:shadow-4 transition-all transition-duration-200 bg-white shadow-1 border-round-lg border-left-3" :class="`border-${getMetricBorderClass(metric.color)}`">
                 <template #content>
@@ -36,7 +36,7 @@
                       <i :class="`pi ${metric.icon} text-2xl`"></i>
                     </div>
                     <div class="flex-1">
-                      <div class="text-sm mb-2 font-medium text-600 flex align-items-center h-2rem">{{ metric.title }}</div>
+                      <div class="text-sm mb-2 font-bold text-900 flex align-items-center h-2rem">{{ metric.title }}</div>
                       <div class="text-3xl font-bold mb-1 text-900">{{ metric.value }}</div>
                       <div class="flex align-items-center gap-2">
                         
@@ -55,13 +55,11 @@
         <template #header>
           <div class="flex justify-content-between align-items-center p-3">
             <h2 class="text-xl font-semibold m-0 text-900">General Notifications</h2>
-            <a href="#" class="font-semibold no-underline flex align-items-center gap-2 text-primary">
-              View All <i class="pi pi-chevron-right text-xs"></i>
-            </a>
+            
           </div>
         </template>
         <template #content>
-          <div class="grid">
+          <div class="grid" style="margin-top: -2.5rem;">
             <div v-for="notification in notifications" :key="notification.id" class="col-12 md:col-6">
               <Card 
                 class="h-full cursor-pointer hover:shadow-4 transition-all transition-duration-200"
@@ -125,16 +123,16 @@
       </Card>
 
       <!-- New Merchant Section -->
-      <Card class="bg-gradient-info">
-        <template #content>
-          <div class="flex justify-content-between align-items-center">
+      
+       
+          <div class="flex justify-content-between align-items-center" >
             <div class="flex-1">
               <h2 class="text-xl font-semibold text-900 mb-3">New Merchant </h2>
               <Button label="Start Merchant Onboarding" icon="pi pi-file-plus" />
             </div>
           </div>
-        </template>
-      </Card>
+       
+      
     </div>
   </div>
 </template>

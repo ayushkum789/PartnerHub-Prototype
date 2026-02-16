@@ -1,8 +1,8 @@
 <template>
-  <aside class="overflow-hidden bg-gray-100" style="width: 15rem;">
+  <aside class="overflow-hidden bg-gray-100" style="width: 18rem;">
     <div class="px-4 py-3 bg-gray-100">
       <div class="flex align-items-center gap-2">
-        <img src="../assets/img/logo.png" alt="Payliance Logo" class="h-7rem" />
+        <img src="../assets/img/logo.png" alt="Payliance Logo" class="h-4rem" />
         
       </div>
     </div>
@@ -15,10 +15,10 @@
         <a 
           href="/" 
           @click.prevent="$router.push('/')"
-          class="flex align-items-center gap-3 p-3 border-round no-underline transition-colors transition-duration-150 text-sm"
+          class="flex align-items-center gap-3 p-3 border-round no-underline transition-colors transition-duration-150 text-lg"
           :class="isActive ? 'surface-100 text-900 font-medium' : 'text-700 hover:surface-100'"
         >
-          <i class="pi pi-th-large text-base w-1rem" :class="isActive ? 'text-primary' : ''"></i>
+          <i class="pi pi-th-large text-xl w-1rem" :class="isActive ? 'text-primary' : ''"></i>
           <span>Dashboard</span>
         </a>
       </router-link>
@@ -30,10 +30,10 @@
         <a 
           href="/onboarding" 
           @click.prevent="$router.push('/onboarding')"
-          class="flex align-items-center gap-3 p-3 border-round no-underline transition-colors transition-duration-150 text-sm"
+          class="flex align-items-center gap-3 p-3 border-round no-underline transition-colors transition-duration-150 text-lg"
           :class="isActive ? 'surface-100 text-900 font-medium' : 'text-700 hover:surface-100'"
         >
-          <i class="pi pi-user-plus text-base w-1rem" :class="isActive ? 'text-primary' : ''"></i>
+          <i class="pi pi-user-plus text-xl w-1rem" :class="isActive ? 'text-primary' : ''"></i>
           <span>Onboarding</span>
         </a>
       </router-link>
@@ -45,10 +45,10 @@
         <a 
           href="/sales-enablement" 
           @click.prevent="$router.push('/sales-enablement')"
-          class="flex align-items-center gap-3 p-3 border-round no-underline transition-colors transition-duration-150 text-sm"
+          class="flex align-items-center gap-3 p-3 border-round no-underline transition-colors transition-duration-150 text-lg"
           :class="isActive ? 'surface-100 text-900 font-medium' : 'text-700 hover:surface-100'"
         >
-          <i class="pi pi-chart-line text-base w-1rem" :class="isActive ? 'text-primary' : ''"></i>
+          <i class="pi pi-chart-line text-xl w-1rem" :class="isActive ? 'text-primary' : ''"></i>
           <span>Sales Enablement</span>
         </a>
       </router-link>
@@ -60,10 +60,10 @@
         <a 
           href="/application-center" 
           @click.prevent="$router.push('/application-center')"
-          class="flex align-items-center gap-3 p-3 border-round no-underline transition-colors transition-duration-150 text-sm"
+          class="flex align-items-center gap-3 p-3 border-round no-underline transition-colors transition-duration-150 text-lg"
           :class="isActive ? 'surface-100 text-900 font-medium' : 'text-700 hover:surface-100'"
         >
-          <i class="pi pi-file text-base w-1rem" :class="isActive ? 'text-primary' : ''"></i>
+          <i class="pi pi-file text-xl w-1rem" :class="isActive ? 'text-primary' : ''"></i>
           <span>Application Center</span>
         </a>
       </router-link>
@@ -75,10 +75,10 @@
         <a 
           href="/performance" 
           @click.prevent="$router.push('/performance')"
-          class="flex align-items-center gap-3 p-3 border-round no-underline transition-colors transition-duration-150 text-sm"
+          class="flex align-items-center gap-3 p-3 border-round no-underline transition-colors transition-duration-150 text-lg"
           :class="isActive ? 'surface-100 text-900 font-medium' : 'text-700 hover:surface-100'"
         >
-          <i class="pi pi-chart-bar text-base w-1rem" :class="isActive ? 'text-primary' : ''"></i>
+          <i class="pi pi-chart-bar text-xl w-1rem" :class="isActive ? 'text-primary' : ''"></i>
           <span>Performance</span>
         </a>
       </router-link>

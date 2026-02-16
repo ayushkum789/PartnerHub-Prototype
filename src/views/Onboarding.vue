@@ -18,7 +18,7 @@
           </div>
         </template>
         <template #content>
-          <div class="grid">
+          <div class="grid" style="margin-top: -2.5rem;">
             <div v-for="action in appSubmissionActions" :key="action.id" class="col-12 md:col-6 xl:col-3">
               <Card 
                 class="h-full cursor-pointer hover:shadow-4 transition-all transition-duration-200 bg-white shadow-1 border-round-lg border-top-3" 
@@ -66,21 +66,17 @@
               </div>
             </template>
             <template #content>
-              <div class="flex flex-column gap-2">
+              <div class="flex flex-column " style="margin-top: -2.5rem;">
                 <div
                   v-for="item in prohibitedList"
                   :key="item.id"
                   class="flex justify-content-between align-items-center p-3 border-round hover:surface-100 transition-colors transition-duration-150"
                 >
                   <div class="flex align-items-center gap-2">
-                    <i class="pi pi-exclamation-circle" :class="item.status === 'Prohibited' ? 'text-red-500' : item.status === 'Conditional' ? 'text-orange-500' : 'text-yellow-500'"></i>
+                    <i class="pi pi-exclamation-circle" :class="'text-orange-500'"></i>
                     <span class="text-900 font-medium">{{ item.name }}</span>
                   </div>
-                  <Tag 
-                    :value="item.status" 
-                    :severity="item.status === 'Prohibited' ? 'danger' : item.status === 'Conditional' ? 'warning' : 'warning'"
-
-                  />
+                  
                 </div>
               </div>
             </template>
@@ -97,7 +93,7 @@
               </div>
             </template>
             <template #content>
-              <div class="flex flex-column gap-2">
+              <div class="flex flex-column "style="margin-top: -2.5rem;">
                 <div 
                   v-for="doc in documents" 
                   :key="doc.id" 
@@ -125,7 +121,7 @@
           </div>
         </template>
         <template #content>
-          <div class="grid">
+          <div class="grid" style="margin-top: -2.5rem;">
             <!-- Reporting Training -->
             <div class="col-12 md:col-6">
               <Card class="h-full cursor-pointer hover:shadow-3 transition-all transition-duration-200 border-top-3 border-primary">
@@ -180,7 +176,7 @@
                 </template>
                 <template #content>
                   
-                  <div class="grid">
+                  <div class="grid" style="margin-top: -2.5rem;">
                     <div v-for="(doc, idx) in processDocuments" :key="idx" class="col-12 md:col-6 lg:col-3">
                       <div class="flex align-items-center gap-2 p-3 border-round surface-hover cursor-pointer">
                         <i class="pi pi-file-pdf text-red-500 text-xl"></i>
@@ -246,16 +242,14 @@ const appSubmissionActions = ref([
 ])
 
 const prohibitedList = ref([
-  { id: 1, name: 'CBD Products', status: 'Restricted' },
-  { id: 2, name: 'Online Gambling', status: 'Prohibited' },
-  { id: 3, name: 'Alcohol Sales', status: 'Prohibited' }
+  { id: 1, name: 'CBD Products'  },
+  { id: 2, name: 'Online Gambling'  },
+  { id: 3, name: 'Alcohol Sales' }
 ])
 
 const documents = ref([
   { id: 1, name: 'Business Registration Certificate' },
-  { id: 2, name: 'Government ID Proof' },
-  { id: 3, name: 'Bank Verification Letter' },
-  { id: 4, name: 'Tax Registration Certificate' }
+  { id: 2, name: 'Government ID Proof' }
 ])
 
 const verticals = ref([

@@ -19,7 +19,7 @@
                   <i class="pi pi-file text-2xl"></i>
                 </div>
                 <div>
-                  <div class="text-sm text-600">Total Applications</div>
+                  <div class="text-sm font-medium text-900">Total Applications</div>
                   <div class="text-2xl font-bold text-900">{{ applications.length }}</div>
                 </div>
               </div>
@@ -34,8 +34,8 @@
                   <i class="pi pi-exclamation-triangle text-2xl"></i>
                 </div>
                 <div>
-                  <div class="text-sm text-600">Need Attention</div>
-                  <div class="text-2xl font-bold text-900">5</div>
+                  <div class="text-sm font-medium text-900">Need Attention</div>
+                  <div class="text-2xl font-bold text-900">2</div>
                 </div>
               </div>
             </template>
@@ -49,7 +49,7 @@
                   <i class="pi pi-check-circle text-2xl"></i>
                 </div>
                 <div>
-                  <div class="text-sm text-600">Approved</div>
+                  <div class="text-sm font-medium text-900">Approved</div>
                   <div class="text-2xl font-bold text-900">3</div>
                 </div>
               </div>
@@ -64,7 +64,7 @@
                   <i class="pi pi-clock text-2xl"></i>
                 </div>
                 <div>
-                  <div class="text-sm text-600">In Review</div>
+                  <div class="text-sm font-medium text-900">In Review</div>
                   <div class="text-2xl font-bold text-900">2</div>
                 </div>
               </div>
@@ -82,7 +82,7 @@
           </div>
         </template>
         <template #content>
-          <div class="flex flex-column gap-4">
+          <div class="flex flex-column gap-4" style="margin-top: -2rem;">
             <!-- Application Status List -->
             <Card class="shadow-2">
               <template #header>
@@ -95,72 +95,57 @@
                 </div>
               </template>
               <template #content>
-                <div class="flex flex-column gap-3">
-                  <Card
-                    v-for="app in applications"
-                    :key="app.id"
-                    class="shadow-2 cursor-pointer hover:shadow-4 transition-all transition-duration-200 border-left-3"
-                    :class="`border-${getStatusBorderClass(app.status)}`"
-                  >
-                    <template #content>
-                      <div class="grid align-items-center">
-                        <div class="col-12 md:col-3">
-                          <div class="flex flex-column gap-2">
-                            <div class="flex align-items-center gap-2">
-                              <h4 class="text-base font-semibold text-900 m-0">{{ app.merchantName }}</h4>
-                            </div>
-                            <div class="flex align-items-center gap-2 text-xs text-600">
-                              <i class="pi pi-id-card"></i>
-                              <span>{{ app.partnerName }}</span>
-                            </div>
-                          </div>
+                <div style="margin-top: -2rem;">
+                  <DataTable :value="applications" stripedRows responsiveLayout="scroll" class="p-datatable-sm">
+                    <Column field="id" header="Application ID" :sortable="true">
+                      <template #body="slotProps">
+                        <span class="font-semibold text-900">{{ slotProps.data.id }}</span>
+                      </template>
+                    </Column>
+                    <Column field="merchantName" header="Merchant Name" :sortable="true">
+                      <template #body="slotProps">
+                        <div class="flex flex-column gap-1">
+                          <span class="font-semibold text-900">{{ slotProps.data.merchantName }}</span>
+                          <span class="text-xs text-600">{{ slotProps.data.partnerName }}</span>
                         </div>
-                        <div class="col-12 md:col-2">
-                          <div class="flex flex-column gap-1">
-                            <span class="text-xs text-600">Application ID</span>
-                            <span class="text-sm font-semibold text-900">{{ app.id }}</span>
-                          </div>
+                      </template>
+                    </Column>
+                    <Column field="products" header="Products">
+                      <template #body="slotProps">
+                        <div class="flex gap-1 flex-wrap">
+                          <Tag v-for="product in slotProps.data.products" :key="product" :value="product" size="small" />
                         </div>
-                        <div class="col-12 md:col-2">
-                          <div class="flex flex-column gap-1">
-                            <span class="text-xs text-600">Product(s)</span>
-                            <div class="flex gap-1">
-                              <Tag v-for="product in app.products" :key="product" :value="product" size="small" />
-                            </div>
-                          </div>
-                        </div>
-                        <div class="col-12 md:col-2">
-                          <div class="flex flex-column gap-1">
-                            <span class="text-xs text-600">Status</span>
-                            <Tag 
-                              :value="app.status" 
-                              :severity="getStatusSeverity(app.status)"
-                            />
-                          </div>
-                        </div>
-                        <div class="col-12 md:col-3">
-                          <div class="grid">
-                            <div class="col-6">
-                              <div class="flex flex-column gap-1">
-                                <span class="text-xs text-600">Submitted</span>
-                                <span class="text-xs text-900">{{ app.submittedDate }}</span>
-                              </div>
-                            </div>
-                            <div class="col-6">
-                              <div class="flex flex-column gap-1">
-                                <span class="text-xs text-600">Last Updated</span>
-                                <span class="text-xs text-900">{{ app.lastUpdated }}</span>
-                              </div>
-                            </div>
-                          </div>
-                          <div class="flex gap-1 mt-2">
-                            <Tag :value="`Risk: ${app.riskTier}`" severity="info" size="small" />
-                            <Tag :value="app.salesforceStage" size="small" />
-                          </div>
-                        </div>
-                      </div>
-                    </template>
-                  </Card>
+                      </template>
+                    </Column>
+                    <Column field="status" header="Status" :sortable="true">
+                      <template #body="slotProps">
+                        <Tag 
+                          :value="slotProps.data.status" 
+                          :severity="getStatusSeverity(slotProps.data.status)"
+                        />
+                      </template>
+                    </Column>
+                    <Column field="submittedDate" header="Submitted" :sortable="true">
+                      <template #body="slotProps">
+                        <span class="text-sm">{{ slotProps.data.submittedDate }}</span>
+                      </template>
+                    </Column>
+                    <Column field="lastUpdated" header="Last Updated" :sortable="true">
+                      <template #body="slotProps">
+                        <span class="text-sm">{{ slotProps.data.lastUpdated }}</span>
+                      </template>
+                    </Column>
+                    <Column field="riskTier" header="Risk">
+                      <template #body="slotProps">
+                        <Tag :value="`${slotProps.data.riskTier}`" severity="info" size="small" />
+                      </template>
+                    </Column>
+                    <Column field="salesforceStage" header="Stage">
+                      <template #body="slotProps">
+                        <Tag :value="slotProps.data.salesforceStage" size="small" />
+                      </template>
+                    </Column>
+                  </DataTable>
                 </div>
               </template>
             </Card>
@@ -175,40 +160,47 @@
               </template>
               <template #content>
                 <Card 
-                  class="cursor-pointer hover:shadow-3 transition-all transition-duration-200 bg-gradient-warning"
+                  class="cursor-pointer hover:shadow-3 transition-all transition-duration-200 bg-gradient-warning" style="margin-top: -2rem;"
                 >
                   <template #content>
-                    <div class="flex align-items-center gap-3">
+                    <div @click="toggleAttentionList" class="flex align-items-center gap-3" style="margin-top: -2rem;">
                       <div 
                         class="flex align-items-center justify-content-center border-round w-3rem h-3rem flex-shrink-0 bg-yellow-50 text-yellow-600"
                       >
                         <i class="pi pi-exclamation-triangle text-2xl"></i>
                       </div>
                       <div class="flex-1">
-                        <h4 class="text-xl font-bold text-900 mb-1">5 Applications Needing Attention</h4>
+                        <h4 class="text-xl font-bold text-900 mb-1">2 Applications Needing Attention</h4>
                         <p class="text-sm text-600 m-0">Click to view filtered list</p>
                       </div>
-                      <i class="pi pi-chevron-right text-2xl text-600"></i>
+                      <i :class="showAttentionList ? 'pi pi-chevron-up' : 'pi pi-chevron-down'" class="text-2xl text-600"></i>
+                    </div>
+
+                    <div v-if="showAttentionList" class="mt-4 pt-3 border-top-1 surface-border" >
+                      <h4 class="text-base font-semibold text-900 mb-3">Filtered List Sample:</h4>
+                      <div class="flex flex-column gap-2">
+                        <div 
+                          v-for="alert in attentionAlerts" 
+                          :key="alert.id" 
+                          class="flex justify-content-between align-items-center p-3 border-round bg-white shadow-1 hover:shadow-3 transition-all transition-duration-200 cursor-pointer"
+                        >
+                          <div class="flex align-items-center gap-3" style="margin-top: -1.5rem;">
+                            <div 
+                              class="flex align-items-center justify-content-center border-round w-2rem h-2rem flex-shrink-0 bg-yellow-50 text-yellow-600"
+                            >
+                              <i :class="`pi ${alert.icon} text-lg`"></i>
+                            </div>
+                            <div>
+                              <h5 class="font-semibold text-900 mb-1">{{ alert.appId }} – {{ alert.merchantName }}</h5>
+                              <p class="text-sm text-600 m-0">{{ alert.issue }}</p>
+                            </div>
+                          </div>
+                          <Button label="Review" size="small" outlined />
+                        </div>
+                      </div>
                     </div>
                   </template>
                 </Card>
-
-                <Divider />
-
-                <h4 class="text-base font-semibold text-900 mb-3">Filtered List Sample:</h4>
-                <div class="flex flex-column gap-2">
-                  <div v-for="alert in attentionAlerts" :key="alert.id" 
-                       class="flex justify-content-between align-items-center p-3 border-round surface-hover cursor-pointer">
-                    <div class="flex align-items-center gap-3">
-                      <i :class="`pi ${alert.icon} text-xl ${getAlertIconClass(alert.color)}`"></i>
-                      <div>
-                        <h5 class="font-semibold text-900 mb-1">{{ alert.appId }} – {{ alert.merchantName }}</h5>
-                        <p class="text-sm text-600 m-0">{{ alert.issue }}</p>
-                      </div>
-                    </div>
-                    <Button label="Review" size="small" outlined />
-                  </div>
-                </div>
               </template>
             </Card>
 
@@ -220,7 +212,7 @@
                 </div>
               </template>
               <template #content>
-                <div class="flex justify-content-between align-items-center">
+                <div class="flex justify-content-between align-items-center"style="margin-top: -2rem;">
                   <div class="flex-1">
                     
                     <div class="flex gap-2">
@@ -248,14 +240,14 @@
         </template>
         <template #content>
           <!-- Submit Required Docs -->
-          <Card class="bg-white">
+          <Card class="bg-white" style="margin-top: -2rem;">
             <template #header>
               <div class="p-3">
                 <h3 class="text-lg font-semibold text-900 m-0">Submit Required Docs</h3>
               </div>
             </template>
             <template #content>
-              <div class="flex justify-content-between align-items-center">
+              <div class="flex justify-content-between align-items-center" style="margin-top: -3rem;">
                 <div class="flex-1">
                  
                   
@@ -263,7 +255,7 @@
                     
                     
                     <div class="flex flex-column gap-2">
-                      <label class="text-sm font-semibold text-900">Upload Documents</label>
+                     
                       <div class="p-4 border-2 border-dashed surface-border border-round text-center cursor-pointer hover:surface-hover">
                         <i class="pi pi-cloud-upload text-4xl text-primary mb-2"></i>
                         <p class="text-sm text-600 m-0">Click to upload or drag and drop</p>
@@ -288,6 +280,14 @@
 
 <script setup>
 import { ref } from 'vue'
+import DataTable from 'primevue/datatable'
+import Column from 'primevue/column'
+
+const showAttentionList = ref(false)
+
+const toggleAttentionList = () => {
+  showAttentionList.value = !showAttentionList.value
+}
 
 const applications = ref([
   {

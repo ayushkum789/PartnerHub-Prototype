@@ -18,7 +18,7 @@
           </div>
         </template>
         <template #content>
-          <div class="grid">
+          <div class="grid" style="margin-top: -2.5rem;">
             <!-- ACH -->
             <div class="col-12 md:col-4">
               <Card class="h-full cursor-pointer hover:shadow-4 transition-all transition-duration-200 bg-gradient-info">
@@ -30,7 +30,7 @@
                       <i class="pi pi-chart-line text-3xl"></i>
                     </div>
                     <div class="flex-1">
-                      <div class="text-sm text-600 mb-1">ACH</div>
+                      <div class="text-sm font-medium text-900 mb-1">ACH</div>
                       <div class="text-3xl font-bold text-900">$2.4M</div>
                       <div class="text-xs text-600 mt-1">Total volume processed</div>
                     </div>
@@ -50,7 +50,7 @@
                       <i class="pi pi-dollar text-3xl"></i>
                     </div>
                     <div class="flex-1">
-                      <div class="text-sm text-600 mb-1">Value Add</div>
+                      <div class="text-sm font-medium text-900 mb-1">Value Add</div>
                       <div class="text-3xl font-bold text-900">$185,000</div>
                       <div class="text-xs text-600 mt-1">YTD Revenue</div>
                     </div>
@@ -70,7 +70,7 @@
                       <i class="pi pi-code text-3xl"></i>
                     </div>
                     <div class="flex-1">
-                      <div class="text-sm text-600 mb-1">Dev Docs Links</div>
+                      <div class="text-smfont-medium text-900 mb-1">Dev Docs Links</div>
                       <div class="text-lg font-bold text-900 mb-1">Developer Documentation</div>
                       <Button label="View Docs" icon="pi pi-external-link" size="small" text class="p-0" />
                     </div>
@@ -91,10 +91,10 @@
           </div>
         </template>
         <template #content>
-          <div class="grid">
+          <div class="grid" style="margin-top: -2.5rem;">
             <!-- Vertical One-Pagers -->
             <div class="col-12 sm:col-6 md:col-4">
-              <Card class="h-full cursor-pointer hover:shadow-4 transition-all transition-duration-200 hover:scale-105" v-tooltip.top="'Click to download'">
+              <Card class="h-full cursor-pointer hover:shadow-4 transition-all transition-duration-200 hover:scale-105" v-tooltip.top="'Click to Download '">
                 <template #content>
                   <div class="flex flex-column align-items-center text-center gap-3">
                     <div 
@@ -105,12 +105,7 @@
                     <div>
                       <h4 class="text-lg font-semibold text-900 mb-2">Vertical One-Pagers</h4>
                       <p class="text-sm text-600 m-0 mb-3">Industry-specific solution briefs and use cases</p>
-                      <Button 
-                        label="Download" 
-                        icon="pi pi-download"
-                        size="small" 
-                        outlined 
-                      />
+                     
                     </div>
                   </div>
                 </template>
@@ -119,7 +114,7 @@
 
             <!-- ACH 101 -->
             <div class="col-12 sm:col-6 md:col-4">
-              <Card class="h-full cursor-pointer hover:shadow-4 transition-all transition-duration-200 hover:scale-105" v-tooltip.top="'Click to access guide'">
+              <Card class="h-full cursor-pointer hover:shadow-4 transition-all transition-duration-200 hover:scale-105" v-tooltip.top="'Click to Download '">
                 <template #content>
                   <div class="flex flex-column align-items-center text-center gap-3">
                     <div 
@@ -130,12 +125,6 @@
                     <div>
                       <h4 class="text-lg font-semibold text-900 mb-2">ACH 101</h4>
                       <p class="text-sm text-600 m-0 mb-3">Comprehensive ACH training guide for partners</p>
-                      <Button 
-                        label="Access Guide" 
-                        icon="pi pi-book"
-                        size="small" 
-                        outlined 
-                      />
                     </div>
                   </div>
                 </template>
@@ -144,7 +133,7 @@
 
             <!-- Campaign Templates -->
             <div class="col-12 sm:col-6 md:col-4">
-              <Card class="h-full cursor-pointer hover:shadow-4 transition-all transition-duration-200 hover:scale-105" v-tooltip.top="'Click to download template'">
+              <Card class="h-full cursor-pointer hover:shadow-4 transition-all transition-duration-200 hover:scale-105" v-tooltip.top="'Click to Download '">
                 <template #content>
                   <div class="flex flex-column align-items-center text-center gap-3">
                     <div 
@@ -155,12 +144,7 @@
                     <div>
                       <h4 class="text-lg font-semibold text-900 mb-2">Campaign Templates</h4>
                       <p class="text-sm text-600 m-0 mb-3">Email and outreach campaign templates</p>
-                      <Button 
-                        label="Download Template" 
-                        icon="pi pi-download"
-                        size="small" 
-                        outlined 
-                      />
+                     
                     </div>
                   </div>
                 </template>
@@ -179,7 +163,7 @@
           </div>
         </template>
         <template #content>
-          <div class="grid">
+          <div class="grid"style="margin-top: -2.5rem;">
             <!-- Calculator Inputs -->
             <div class="col-12 lg:col-8">
               <div class="flex flex-column gap-4">
@@ -241,7 +225,7 @@
             </div>
 
             <!-- Pricing Suggestion Results -->
-            <div class="col-12 lg:col-4">
+            <div class="col-12 lg:col-4" style="margin-top: -2.5rem;">
               <Card class="h-full bg-white">
                 <template #header>
                   <div class="p-3 bg-primary">
