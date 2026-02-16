@@ -4,12 +4,9 @@
       <div class="flex justify-content-between align-items-center mb-4">
         <div>
           <h1 class="text-4xl font-bold text-900 m-0">Dashboard</h1>
-          <p class="text-600 mt-2 mb-0">Welcome back! Here's your performance overview</p>
+          
         </div>
-        <div class="flex gap-2">
-          <Button label="Export Report" icon="pi pi-download" outlined size="small" />
-          <Button label="Refresh" icon="pi pi-refresh" size="small" />
-        </div>
+        
       </div>
       
       <!-- Partner Score Card Section -->
@@ -144,7 +141,7 @@
         <template #content>
           <div class="flex justify-content-between align-items-center">
             <div class="flex-1">
-              <h2 class="text-xl font-semibold text-900 mb-3">Submit New Merchant Application</h2>
+              <h2 class="text-xl font-semibold text-900 mb-3">New Merchant </h2>
               <Button label="Start Merchant Onboarding" icon="pi pi-file-plus" />
             </div>
           </div>

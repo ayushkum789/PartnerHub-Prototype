@@ -4,35 +4,78 @@
       <div class="flex justify-content-between align-items-center mb-4">
         <div>
           <h1 class="text-4xl font-bold text-900 m-0">Sales Enablement</h1>
-          <p class="text-600 mt-2 mb-0">Tools, resources, and pricing calculator for your sales success</p>
+          
         </div>
-        <Button label="Request New Resource" icon="pi pi-plus" outlined size="small" />
+        
       </div>
 
-      <!-- ACH Performance Metrics -->
+      <!-- Product Overviews Section -->
       <Card class="mb-4 shadow-2">
         <template #header>
           <div class="p-3">
-            <h2 class="text-xl font-semibold text-900 m-0">Performance Overview</h2>
-            <p class="text-sm text-600 m-0 mt-1">Your ACH processing performance metrics</p>
+            <h2 class="text-xl font-semibold text-900 m-0">Product Overviews</h2>
+           
           </div>
         </template>
         <template #content>
           <div class="grid">
-            <div v-for="metric in performanceMetrics" :key="metric.id" class="col-12 sm:col-6">
+            <!-- ACH -->
+            <div class="col-12 md:col-4">
               <Card class="h-full" style="background: linear-gradient(135deg, #E7F1FF 0%, #D1E7FF 100%);">
                 <template #content>
                   <div class="flex align-items-center gap-3">
                     <div 
                       class="flex align-items-center justify-content-center border-round"
-                      :style="{ backgroundColor: metric.color + '20', color: metric.color, width: '3.5rem', height: '3.5rem', flexShrink: 0 }"
+                      style="background-color: rgba(13, 110, 253, 0.2); color: #0D6EFD; width: 3.5rem; height: 3.5rem; flex-shrink: 0;"
                     >
-                      <i :class="`pi ${metric.icon} text-3xl`"></i>
+                      <i class="pi pi-chart-line text-3xl"></i>
                     </div>
                     <div class="flex-1">
-                      <div class="text-sm text-600 mb-1">{{ metric.title }}</div>
-                      <div class="text-3xl font-bold text-900">{{ metric.value }}</div>
-                      <div class="text-xs text-600 mt-1">{{ metric.subtitle }}</div>
+                      <div class="text-sm text-600 mb-1">ACH</div>
+                      <div class="text-3xl font-bold text-900">$2.4M</div>
+                      <div class="text-xs text-600 mt-1">Total volume processed</div>
+                    </div>
+                  </div>
+                </template>
+              </Card>
+            </div>
+
+            <!-- Value Add -->
+            <div class="col-12 md:col-4">
+              <Card class="h-full" style="background: linear-gradient(135deg, #D4EDDA 0%, #C3E6CB 100%);">
+                <template #content>
+                  <div class="flex align-items-center gap-3">
+                    <div 
+                      class="flex align-items-center justify-content-center border-round"
+                      style="background-color: rgba(25, 135, 84, 0.2); color: #198754; width: 3.5rem; height: 3.5rem; flex-shrink: 0;"
+                    >
+                      <i class="pi pi-dollar text-3xl"></i>
+                    </div>
+                    <div class="flex-1">
+                      <div class="text-sm text-600 mb-1">Value Add</div>
+                      <div class="text-3xl font-bold text-900">$185,000</div>
+                      <div class="text-xs text-600 mt-1">YTD Revenue</div>
+                    </div>
+                  </div>
+                </template>
+              </Card>
+            </div>
+
+            <!-- Dev Docs Links -->
+            <div class="col-12 md:col-4">
+              <Card class="h-full cursor-pointer hover:shadow-4 transition-all transition-duration-200" style="background: linear-gradient(135deg, #F8F9FA 0%, #E9ECEF 100%);">
+                <template #content>
+                  <div class="flex align-items-center gap-3">
+                    <div 
+                      class="flex align-items-center justify-content-center border-round"
+                      style="background-color: rgba(102, 16, 242, 0.2); color: #6610F2; width: 3.5rem; height: 3.5rem; flex-shrink: 0;"
+                    >
+                      <i class="pi pi-code text-3xl"></i>
+                    </div>
+                    <div class="flex-1">
+                      <div class="text-sm text-600 mb-1">Dev Docs Links</div>
+                      <div class="text-lg font-bold text-900 mb-1">Developer Documentation</div>
+                      <Button label="View Docs" icon="pi pi-external-link" size="small" text class="p-0" />
                     </div>
                   </div>
                 </template>
@@ -42,32 +85,85 @@
         </template>
       </Card>
 
-      <!-- Resources Grid -->
+      <!-- Sales Enablement Resources -->
       <Card class="mb-4 shadow-2">
         <template #header>
           <div class="p-3">
-            <h2 class="text-xl font-semibold text-900 m-0">Sales Resources & Documents</h2>
-            <p class="text-sm text-600 m-0 mt-1">Click any card to download or view resource</p>
+            <h2 class="text-xl font-semibold text-900 m-0">Sales Enablement</h2>
+            
           </div>
         </template>
         <template #content>
           <div class="grid">
-            <div v-for="resource in resources" :key="resource.id" class="col-12 sm:col-6 md:col-4">
-              <Card class="h-full cursor-pointer hover:shadow-4 transition-all transition-duration-200 hover:scale-105" v-tooltip.top="'Click to ' + resource.action.toLowerCase()">
+            <!-- Vertical One-Pagers -->
+            <div class="col-12 sm:col-6 md:col-4">
+              <Card class="h-full cursor-pointer hover:shadow-4 transition-all transition-duration-200 hover:scale-105" v-tooltip.top="'Click to download'">
                 <template #content>
                   <div class="flex flex-column align-items-center text-center gap-3">
                     <div 
                       class="flex align-items-center justify-content-center border-round-lg"
-                      :style="{ backgroundColor: resource.color + '20', color: resource.color, width: '4rem', height: '4rem' }"
+                      style="background-color: rgba(102, 16, 242, 0.1); color: #6610F2; width: 4rem; height: 4rem;"
                     >
-                      <i :class="`pi ${resource.icon} text-3xl`"></i>
+                      <i class="pi pi-building text-3xl"></i>
                     </div>
                     <div>
-                      <h4 class="text-lg font-semibold text-900 mb-2">{{ resource.title }}</h4>
-                      <p class="text-sm text-600 m-0 mb-3">{{ resource.description }}</p>
+                      <h4 class="text-lg font-semibold text-900 mb-2">Vertical One-Pagers</h4>
+                      <p class="text-sm text-600 m-0 mb-3">Industry-specific solution briefs and use cases</p>
                       <Button 
-                        :label="resource.action" 
-                        :icon="resource.actionIcon"
+                        label="Download" 
+                        icon="pi pi-download"
+                        size="small" 
+                        outlined 
+                      />
+                    </div>
+                  </div>
+                </template>
+              </Card>
+            </div>
+
+            <!-- ACH 101 -->
+            <div class="col-12 sm:col-6 md:col-4">
+              <Card class="h-full cursor-pointer hover:shadow-4 transition-all transition-duration-200 hover:scale-105" v-tooltip.top="'Click to access guide'">
+                <template #content>
+                  <div class="flex flex-column align-items-center text-center gap-3">
+                    <div 
+                      class="flex align-items-center justify-content-center border-round-lg"
+                      style="background-color: rgba(25, 135, 84, 0.1); color: #198754; width: 4rem; height: 4rem;"
+                    >
+                      <i class="pi pi-book text-3xl"></i>
+                    </div>
+                    <div>
+                      <h4 class="text-lg font-semibold text-900 mb-2">ACH 101</h4>
+                      <p class="text-sm text-600 m-0 mb-3">Comprehensive ACH training guide for partners</p>
+                      <Button 
+                        label="Access Guide" 
+                        icon="pi pi-book"
+                        size="small" 
+                        outlined 
+                      />
+                    </div>
+                  </div>
+                </template>
+              </Card>
+            </div>
+
+            <!-- Campaign Templates -->
+            <div class="col-12 sm:col-6 md:col-4">
+              <Card class="h-full cursor-pointer hover:shadow-4 transition-all transition-duration-200 hover:scale-105" v-tooltip.top="'Click to download template'">
+                <template #content>
+                  <div class="flex flex-column align-items-center text-center gap-3">
+                    <div 
+                      class="flex align-items-center justify-content-center border-round-lg"
+                      style="background-color: rgba(253, 126, 20, 0.1); color: #FD7E14; width: 4rem; height: 4rem;"
+                    >
+                      <i class="pi pi-envelope text-3xl"></i>
+                    </div>
+                    <div>
+                      <h4 class="text-lg font-semibold text-900 mb-2">Campaign Templates</h4>
+                      <p class="text-sm text-600 m-0 mb-3">Email and outreach campaign templates</p>
+                      <Button 
+                        label="Download Template" 
+                        icon="pi pi-download"
                         size="small" 
                         outlined 
                       />
@@ -80,11 +176,11 @@
         </template>
       </Card>
 
-      <!-- Pricing Tool -->
+      <!-- Agent/ISO Pricing Tool -->
       <Card class="shadow-2" style="background: linear-gradient(135deg, #FFF9E6 0%, #FFF3CD 100%);">
         <template #header>
           <div class="p-3">
-            <h2 class="text-2xl font-semibold text-900 m-0">Agent/ISO Pricing Calculator Tool</h2>
+            <h2 class="text-2xl font-semibold text-900 m-0">Agent/ISO Pricing Tool</h2>
             <p class="text-sm text-600 m-0 mt-1">Interactive tool to calculate recommended pricing for merchants</p>
           </div>
         </template>
@@ -150,12 +246,12 @@
               </div>
             </div>
 
-            <!-- Results -->
+            <!-- Pricing Suggestion Results -->
             <div class="col-12 lg:col-4">
               <Card class="h-full" style="background: white;">
                 <template #header>
                   <div class="p-3 bg-primary">
-                    <h3 class="text-lg font-semibold text-white m-0">Suggested Pricing</h3>
+                    <h3 class="text-lg font-semibold text-white m-0">Pricing Suggestion</h3>
                   </div>
                 </template>
                 <template #content>
@@ -186,11 +282,11 @@
                       </div>
                     </div>
 
-                    <Button label="Export Rate Card" icon="pi pi-download" size="small" outlined class="w-full" />
+                    <!-- <Button label="Export Rate Card" icon="pi pi-download" size="small" outlined class="w-full" /> -->
                   </div>
                   <div v-else class="text-center text-600">
                     <i class="pi pi-calculator text-6xl mb-3 block" style="color: #E0E0E0;"></i>
-                    <p class="text-sm m-0">Select parameters and click Calculate to see suggested pricing</p>
+                    <p class="text-sm m-0">Select parameters and click Calculate to see pricing suggestion</p>
                   </div>
                 </template>
               </Card>
@@ -208,64 +304,6 @@ import Card from 'primevue/card'
 import Button from 'primevue/button'
 import Dropdown from 'primevue/dropdown'
 import Divider from 'primevue/divider'
-
-const performanceMetrics = ref([
-  { 
-    id: 1, 
-    title: 'ACH Processing Volume', 
-    value: '$2.4M',
-    subtitle: 'Total volume processed',
-    icon: 'pi-chart-line', 
-    color: '#0D6EFD' 
-  },
-  { 
-    id: 2, 
-    title: 'Value-Added Services Revenue', 
-    value: '$185,000',
-    subtitle: 'YTD Revenue',
-    icon: 'pi-dollar', 
-    color: '#198754' 
-  }
-])
-
-const resources = ref([
-  {
-    id: 1,
-    title: 'Developer Documentation',
-    description: 'View ACH Integration Developer Docs',
-    icon: 'pi-code',
-    color: '#0D6EFD',
-    action: 'View Documentation',
-    actionIcon: 'pi pi-external-link'
-  },
-  {
-    id: 2,
-    title: 'Hospitality Solutions',
-    description: 'Download Hospitality Solutions One-Pager',
-    icon: 'pi-building',
-    color: '#6610F2',
-    action: 'Download PDF',
-    actionIcon: 'pi pi-download'
-  },
-  {
-    id: 3,
-    title: 'ACH 101 Training',
-    description: 'Access ACH 101 Training Guide',
-    icon: 'pi-book',
-    color: '#198754',
-    action: 'Access Guide',
-    actionIcon: 'pi pi-book'
-  },
-  {
-    id: 4,
-    title: 'Campaign Templates',
-    description: 'Download Merchant Outreach Email Campaign Template',
-    icon: 'pi-envelope',
-    color: '#FD7E14',
-    action: 'Download Template',
-    actionIcon: 'pi pi-download'
-  }
-])
 
 // Pricing Calculator
 const pricingCalculator = ref({

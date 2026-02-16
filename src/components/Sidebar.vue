@@ -1,5 +1,5 @@
 <template>
-  <aside class="surface-section h-screen border-right-1 surface-border sticky top-0 overflow-y-auto" style="width: 240px;">
+  <aside class="surface-section border-right-1 surface-border overflow-y-auto" style="width: 240px; height: 100%;">
     <div class="px-4 py-3 border-bottom-1 surface-border sticky top-0 surface-section z-1">
       <div class="flex align-items-center gap-2">
         <img src="../assets/img/logo.png" alt="Payliance Logo" style="height: 48px;" />

@@ -1,7 +1,7 @@
 <template>
-  <div class="flex min-h-screen">
+  <div class="flex" style="height: 100vh; overflow: hidden;">
     <Sidebar />
-    <div class="flex-1 flex flex-column surface-ground" style="height: 100vh; overflow: hidden;">
+    <div class="flex-1 flex flex-column surface-ground">
       <Header />
       <div class="flex-1" style="overflow-y: auto;">
         <router-view />
