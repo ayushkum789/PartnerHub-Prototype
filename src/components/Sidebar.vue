@@ -2,8 +2,8 @@
   <aside class="overflow-hidden bg-gray-100" style="width: 15rem;">
     <div class="px-4 py-3 bg-gray-100">
       <div class="flex align-items-center gap-2">
-        <img src="../assets/img/logo.png" alt="Payliance Logo" class="h-3rem" />
-        <span class="text-xl font-semibold text-900">Payliance</span>
+        <img src="../assets/img/logo.png" alt="Payliance Logo" class="h-7rem" />
+        
       </div>
     </div>
     <nav class="flex flex-column gap-1 p-3" role="navigation" aria-label="Main navigation">
