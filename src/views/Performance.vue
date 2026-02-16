@@ -3,17 +3,17 @@
     <div class="p-4">
       <div class="flex justify-content-between align-items-center mb-4">
         <div>
-          <h1 class="text-4xl font-bold text-900 m-0">Performance</h1>
+          <h1 class="text-4xl font-bold m-0 text-900">Performance</h1>
           
         </div>
         
       </div>
 
       <!-- Reports Section -->
-      <Card class="mb-4 shadow-2">
+      <Card class="mb-4 bg-white shadow-2 border-round-xl">
         <template #header>
           <div class="p-3">
-            <h2 class="text-xl font-semibold text-900 m-0">Reports</h2>
+            <h2 class="text-xl font-semibold m-0 text-900">Reports</h2>
             
           </div>
         </template>
@@ -33,10 +33,9 @@
                         <span class="text-xs text-600">New applications submitted this month</span>
                       </div>
                       <div 
-                        class="border-round p-2"
-                        style="background-color: rgba(13, 110, 253, 0.2);"
+                        class="border-round p-2 bg-blue-50"
                       >
-                        <i class="pi pi-file text-xl" style="color: #0D6EFD;"></i>
+                        <i class="pi pi-file text-xl text-blue-600"></i>
                       </div>
                     </div>
                     <Divider class="my-2" />
@@ -63,10 +62,9 @@
                         <span class="text-xs text-600">Currently active merchants processing</span>
                       </div>
                       <div 
-                        class="border-round p-2"
-                        style="background-color: rgba(40, 167, 69, 0.2);"
+                        class="border-round p-2 bg-green-50"
                       >
-                        <i class="pi pi-users text-xl" style="color: #28A745;"></i>
+                        <i class="pi pi-users text-xl text-green-600"></i>
                       </div>
                     </div>
                     <Divider class="my-2" />
@@ -93,10 +91,9 @@
                         <span class="text-xs text-600">Projected earnings for current quarter</span>
                       </div>
                       <div 
-                        class="border-round p-2"
-                        style="background-color: rgba(91, 192, 222, 0.2);"
+                        class="border-round p-2 bg-cyan-50"
                       >
-                        <i class="pi pi-dollar text-xl" style="color: #5BC0DE;"></i>
+                        <i class="pi pi-dollar text-xl text-cyan-600"></i>
                       </div>
                     </div>
                     <Divider class="my-2" />
@@ -123,10 +120,9 @@
                         <span class="text-xs text-600">Inactive merchants requiring attention</span>
                       </div>
                       <div 
-                        class="border-round p-2"
-                        style="background-color: rgba(255, 193, 7, 0.2);"
+                        class="border-round p-2 bg-yellow-50"
                       >
-                        <i class="pi pi-pause text-xl" style="color: #FFC107;"></i>
+                        <i class="pi pi-pause text-xl text-yellow-600"></i>
                       </div>
                     </div>
                     <Divider class="my-2" />
@@ -153,10 +149,9 @@
                         <span class="text-xs text-600">Percentage at risk of going dormant</span>
                       </div>
                       <div 
-                        class="border-round p-2"
-                        style="background-color: rgba(220, 53, 69, 0.2);"
+                        class="border-round p-2 bg-red-50"
                       >
-                        <i class="pi pi-exclamation-triangle text-xl" style="color: #DC3545;"></i>
+                        <i class="pi pi-exclamation-triangle text-xl text-red-600"></i>
                       </div>
                     </div>
                     <Divider class="my-2" />
@@ -183,10 +178,9 @@
                         <span class="text-xs text-600">Success rate of applications in last 30 days</span>
                       </div>
                       <div 
-                        class="border-round p-2"
-                        style="background-color: rgba(40, 167, 69, 0.2);"
+                        class="border-round p-2 bg-green-50"
                       >
-                        <i class="pi pi-check-circle text-xl" style="color: #28A745;"></i>
+                        <i class="pi pi-check-circle text-xl text-green-600"></i>
                       </div>
                     </div>
                     <Divider class="my-2" />
@@ -213,10 +207,9 @@
                         <span class="text-xs text-600">Total transaction count for current month</span>
                       </div>
                       <div 
-                        class="border-round p-2"
-                        style="background-color: rgba(13, 110, 253, 0.2);"
+                        class="border-round p-2 bg-blue-50"
                       >
-                        <i class="pi pi-chart-line text-xl" style="color: #0D6EFD;"></i>
+                        <i class="pi pi-chart-line text-xl text-blue-600"></i>
                       </div>
                     </div>
                     <Divider class="my-2" />
@@ -243,10 +236,9 @@
                         <span class="text-xs text-600">Dollar value processed this month</span>
                       </div>
                       <div 
-                        class="border-round p-2"
-                        style="background-color: rgba(111, 66, 193, 0.2);"
+                        class="border-round p-2 bg-purple-50"
                       >
-                        <i class="pi pi-wallet text-xl" style="color: #6F42C1;"></i>
+                        <i class="pi pi-wallet text-xl text-purple-600"></i>
                       </div>
                     </div>
                     <Divider class="my-2" />
@@ -273,10 +265,9 @@
                         <span class="text-xs text-600">Your performance is above average</span>
                       </div>
                       <div 
-                        class="border-round p-2"
-                        style="background-color: rgba(40, 167, 69, 0.2);"
+                        class="border-round p-2 bg-green-50"
                       >
-                        <i class="pi pi-star text-xl" style="color: #28A745;"></i>
+                        <i class="pi pi-star text-xl text-green-600"></i>
                       </div>
                     </div>
                     <Divider class="my-2" />

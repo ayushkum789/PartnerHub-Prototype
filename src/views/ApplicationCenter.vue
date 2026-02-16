@@ -3,7 +3,7 @@
     <div class="p-4">
       <div class="flex justify-content-between align-items-center mb-4">
         <div>
-          <h1 class="text-4xl font-bold text-900 m-0">Application Center</h1>
+          <h1 class="text-4xl font-bold m-0 text-900">Application Center</h1>
           
         </div>
         
@@ -12,10 +12,10 @@
       <!-- Quick Stats -->
       <div class="grid mb-4">
         <div class="col-12 sm:col-6 lg:col-3">
-          <Card class="shadow-1">
+          <Card class="bg-white shadow-1 border-round-lg cursor-pointer hover:shadow-4 transition-all transition-duration-200">
             <template #content>
               <div class="flex align-items-center gap-3">
-                <div class="flex align-items-center justify-content-center border-round" style="background-color: #E7F1FF; color: #0D6EFD; width: 3rem; height: 3rem;">
+                <div class="flex align-items-center justify-content-center border-round w-3rem h-3rem bg-blue-50 text-blue-600">
                   <i class="pi pi-file text-2xl"></i>
                 </div>
                 <div>
@@ -27,10 +27,10 @@
           </Card>
         </div>
         <div class="col-12 sm:col-6 lg:col-3">
-          <Card class="shadow-1">
+          <Card class="bg-white shadow-1 border-round-lg cursor-pointer hover:shadow-4 transition-all transition-duration-200">
             <template #content>
               <div class="flex align-items-center gap-3">
-                <div class="flex align-items-center justify-content-center border-round" style="background-color: #FFF3CD; color: #FFC107; width: 3rem; height: 3rem;">
+                <div class="flex align-items-center justify-content-center border-round w-3rem h-3rem bg-yellow-50 text-yellow-600">
                   <i class="pi pi-exclamation-triangle text-2xl"></i>
                 </div>
                 <div>
@@ -42,10 +42,10 @@
           </Card>
         </div>
         <div class="col-12 sm:col-6 lg:col-3">
-          <Card class="shadow-1">
+          <Card class="bg-white shadow-1 border-round-lg cursor-pointer hover:shadow-4 transition-all transition-duration-200">
             <template #content>
               <div class="flex align-items-center gap-3">
-                <div class="flex align-items-center justify-content-center border-round" style="background-color: #D4EDDA; color: #28A745; width: 3rem; height: 3rem;">
+                <div class="flex align-items-center justify-content-center border-round w-3rem h-3rem bg-green-50 text-green-600">
                   <i class="pi pi-check-circle text-2xl"></i>
                 </div>
                 <div>
@@ -57,10 +57,10 @@
           </Card>
         </div>
         <div class="col-12 sm:col-6 lg:col-3">
-          <Card class="shadow-1">
+          <Card class="bg-white shadow-1 border-round-lg cursor-pointer hover:shadow-4 transition-all transition-duration-200">
             <template #content>
               <div class="flex align-items-center gap-3">
-                <div class="flex align-items-center justify-content-center border-round" style="background-color: #E7F1FF; color: #0D6EFD; width: 3rem; height: 3rem;">
+                <div class="flex align-items-center justify-content-center border-round w-3rem h-3rem bg-blue-50 text-blue-600">
                   <i class="pi pi-clock text-2xl"></i>
                 </div>
                 <div>
@@ -100,7 +100,7 @@
                     v-for="app in applications"
                     :key="app.id"
                     class="shadow-2 cursor-pointer hover:shadow-4 transition-all transition-duration-200 border-left-3"
-                    :style="{ borderLeftColor: getStatusColor(app.status) }"
+                    :class="`border-${getStatusBorderClass(app.status)}`"
                   >
                     <template #content>
                       <div class="grid align-items-center">
@@ -175,14 +175,12 @@
               </template>
               <template #content>
                 <Card 
-                  class="cursor-pointer hover:shadow-3 transition-all transition-duration-200"
-                  style="background: linear-gradient(135deg, #FFF3CD 0%, #FFF0B3 100%);"
+                  class="cursor-pointer hover:shadow-3 transition-all transition-duration-200 bg-gradient-warning"
                 >
                   <template #content>
                     <div class="flex align-items-center gap-3">
                       <div 
-                        class="flex align-items-center justify-content-center border-round"
-                        style="background-color: rgba(255, 193, 7, 0.2); color: #FFC107; width: 3rem; height: 3rem; flex-shrink: 0;"
+                        class="flex align-items-center justify-content-center border-round w-3rem h-3rem flex-shrink-0 bg-yellow-50 text-yellow-600"
                       >
                         <i class="pi pi-exclamation-triangle text-2xl"></i>
                       </div>
@@ -202,7 +200,7 @@
                   <div v-for="alert in attentionAlerts" :key="alert.id" 
                        class="flex justify-content-between align-items-center p-3 border-round surface-hover cursor-pointer">
                     <div class="flex align-items-center gap-3">
-                      <i :class="`pi ${alert.icon} text-xl`" :style="{ color: alert.color }"></i>
+                      <i :class="`pi ${alert.icon} text-xl ${getAlertIconClass(alert.color)}`"></i>
                       <div>
                         <h5 class="font-semibold text-900 mb-1">{{ alert.appId }} – {{ alert.merchantName }}</h5>
                         <p class="text-sm text-600 m-0">{{ alert.issue }}</p>
@@ -215,7 +213,7 @@
             </Card>
 
             <!-- Submit a Paper App -->
-            <Card style="background: linear-gradient(135deg, #E7F1FF 0%, #D1E7FF 100%)">
+            <Card class="bg-gradient-info">
               <template #header>
                 <div class="p-3">
                   <h3 class="text-lg font-semibold text-900 m-0">Submit a Paper App</h3>
@@ -231,7 +229,7 @@
                     </div>
                   </div>
                   <div class="hidden lg:block">
-                    <i class="pi pi-file-import text-9xl" style="color: #0D6EFD; opacity: 0.1;"></i>
+                    <i class="pi pi-file-import text-9xl text-blue-600 opacity-10"></i>
                   </div>
                 </div>
               </template>
@@ -241,7 +239,7 @@
       </Card>
 
       <!-- Underwriting Section -->
-      <Card class="shadow-2" style="background: linear-gradient(135deg, #FFF3CD 0%, #FFF0B3 100%)">
+      <Card class="shadow-2 bg-gradient-warning">
         <template #header>
           <div class="p-3">
             <h2 class="text-xl font-semibold text-900 m-0">Underwriting</h2>
@@ -250,7 +248,7 @@
         </template>
         <template #content>
           <!-- Submit Required Docs -->
-          <Card style="background: white;">
+          <Card class="bg-white">
             <template #header>
               <div class="p-3">
                 <h3 class="text-lg font-semibold text-900 m-0">Submit Required Docs</h3>
@@ -261,7 +259,7 @@
                 <div class="flex-1">
                  
                   
-                  <div class="flex flex-column gap-3" style="max-width: 600px;">
+                  <div class="flex flex-column gap-3 max-w-30rem">
                     
                     
                     <div class="flex flex-column gap-2">
@@ -277,7 +275,7 @@
                   </div>
                 </div>
                 <div class="hidden lg:block">
-                  <i class="pi pi-upload text-9xl" style="color: #FFC107; opacity: 0.2;"></i>
+                  <i class="pi pi-upload text-9xl text-yellow-600 opacity-20"></i>
                 </div>
               </div>
             </template>
@@ -387,6 +385,29 @@ const getStatusSeverity = (status) => {
   }
   return severityMap[status] || 'info'
 }
+
+const getStatusBorderClass = (status) => {
+  const classMap = {
+    'Pending': 'yellow-600',
+    'In Review': 'blue-600',
+    'Approved': 'green-600',
+    'Rejected': 'red-600',
+    'Needs Information': 'red-600',
+    'Documents Required': 'orange-600'
+  }
+  return classMap[status] || 'gray-600'
+}
+
+const getAlertIconClass = (color) => {
+  const colorMap = {
+    '#DC3545': 'text-red-600',
+    '#FFC107': 'text-yellow-600',
+    '#28A745': 'text-green-600',
+    '#0D6EFD': 'text-blue-600'
+  }
+  return colorMap[color] || 'text-gray-600'
+}
+
 const getStatusColor = (status) => {
   const colors = {
     'Pending': '#FFC107',
@@ -398,3 +419,25 @@ const getStatusColor = (status) => {
   return colors[status] || '#6C757D'
 }
 </script>
+
+<style scoped>
+.bg-gradient-warning {
+  background: linear-gradient(135deg, #FFF3CD 0%, #FFF0B3 100%);
+}
+
+.bg-gradient-info {
+  background: linear-gradient(135deg, #E7F1FF 0%, #D1E7FF 100%);
+}
+
+.opacity-10 {
+  opacity: 0.1;
+}
+
+.opacity-20 {
+  opacity: 0.2;
+}
+
+.max-w-30rem {
+  max-width: 30rem;
+}
+</style>

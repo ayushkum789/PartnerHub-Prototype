@@ -3,17 +3,17 @@
     <div class="p-4">
       <div class="flex justify-content-between align-items-center mb-4">
         <div>
-          <h1 class="text-4xl font-bold text-900 m-0">Sales Enablement</h1>
+          <h1 class="text-4xl font-bold m-0 text-900">Sales Enablement</h1>
           
         </div>
         
       </div>
 
       <!-- Product Overviews Section -->
-      <Card class="mb-4 shadow-2">
+      <Card class="mb-4 bg-white shadow-2 border-round-xl">
         <template #header>
           <div class="p-3">
-            <h2 class="text-xl font-semibold text-900 m-0">Product Overviews</h2>
+            <h2 class="text-xl font-semibold m-0 text-900">Product Overviews</h2>
            
           </div>
         </template>
@@ -21,12 +21,11 @@
           <div class="grid">
             <!-- ACH -->
             <div class="col-12 md:col-4">
-              <Card class="h-full" style="background: linear-gradient(135deg, #E7F1FF 0%, #D1E7FF 100%);">
+              <Card class="h-full cursor-pointer hover:shadow-4 transition-all transition-duration-200 bg-gradient-info">
                 <template #content>
                   <div class="flex align-items-center gap-3">
                     <div 
-                      class="flex align-items-center justify-content-center border-round"
-                      style="background-color: rgba(13, 110, 253, 0.2); color: #0D6EFD; width: 3.5rem; height: 3.5rem; flex-shrink: 0;"
+                      class="flex align-items-center justify-content-center border-round flex-shrink-0 bg-blue-50 text-blue-600 w-3rem h-3rem"
                     >
                       <i class="pi pi-chart-line text-3xl"></i>
                     </div>
@@ -42,12 +41,11 @@
 
             <!-- Value Add -->
             <div class="col-12 md:col-4">
-              <Card class="h-full" style="background: linear-gradient(135deg, #D4EDDA 0%, #C3E6CB 100%);">
+              <Card class="h-full cursor-pointer hover:shadow-4 transition-all transition-duration-200 bg-gradient-success">
                 <template #content>
                   <div class="flex align-items-center gap-3">
                     <div 
-                      class="flex align-items-center justify-content-center border-round"
-                      style="background-color: rgba(25, 135, 84, 0.2); color: #198754; width: 3.5rem; height: 3.5rem; flex-shrink: 0;"
+                      class="flex align-items-center justify-content-center border-round flex-shrink-0 bg-green-50 text-green-600 w-3rem h-3rem"
                     >
                       <i class="pi pi-dollar text-3xl"></i>
                     </div>
@@ -63,12 +61,11 @@
 
             <!-- Dev Docs Links -->
             <div class="col-12 md:col-4">
-              <Card class="h-full cursor-pointer hover:shadow-4 transition-all transition-duration-200" style="background: linear-gradient(135deg, #F8F9FA 0%, #E9ECEF 100%);">
+              <Card class="h-full cursor-pointer hover:shadow-4 transition-all transition-duration-200 bg-gradient-neutral">
                 <template #content>
                   <div class="flex align-items-center gap-3">
                     <div 
-                      class="flex align-items-center justify-content-center border-round"
-                      style="background-color: rgba(102, 16, 242, 0.2); color: #6610F2; width: 3.5rem; height: 3.5rem; flex-shrink: 0;"
+                      class="flex align-items-center justify-content-center border-round flex-shrink-0 bg-purple-50 text-purple-600 w-3rem h-3rem"
                     >
                       <i class="pi pi-code text-3xl"></i>
                     </div>
@@ -101,8 +98,7 @@
                 <template #content>
                   <div class="flex flex-column align-items-center text-center gap-3">
                     <div 
-                      class="flex align-items-center justify-content-center border-round-lg"
-                      style="background-color: rgba(102, 16, 242, 0.1); color: #6610F2; width: 4rem; height: 4rem;"
+                      class="flex align-items-center justify-content-center border-round bg-purple-50 text-purple-600 w-4rem h-4rem"
                     >
                       <i class="pi pi-building text-3xl"></i>
                     </div>
@@ -127,8 +123,7 @@
                 <template #content>
                   <div class="flex flex-column align-items-center text-center gap-3">
                     <div 
-                      class="flex align-items-center justify-content-center border-round-lg"
-                      style="background-color: rgba(25, 135, 84, 0.1); color: #198754; width: 4rem; height: 4rem;"
+                      class="flex align-items-center justify-content-center border-round bg-green-50 text-green-600 w-4rem h-4rem"
                     >
                       <i class="pi pi-book text-3xl"></i>
                     </div>
@@ -153,8 +148,7 @@
                 <template #content>
                   <div class="flex flex-column align-items-center text-center gap-3">
                     <div 
-                      class="flex align-items-center justify-content-center border-round-lg"
-                      style="background-color: rgba(253, 126, 20, 0.1); color: #FD7E14; width: 4rem; height: 4rem;"
+                      class="flex align-items-center justify-content-center border-round bg-orange-50 text-orange-600 w-4rem h-4rem"
                     >
                       <i class="pi pi-envelope text-3xl"></i>
                     </div>
@@ -177,7 +171,7 @@
       </Card>
 
       <!-- Agent/ISO Pricing Tool -->
-      <Card class="shadow-2" style="background: linear-gradient(135deg, #FFF9E6 0%, #FFF3CD 100%);">
+      <Card class="shadow-2 bg-gradient-light-warning">
         <template #header>
           <div class="p-3">
             <h2 class="text-2xl font-semibold text-900 m-0">Agent/ISO Pricing Tool</h2>
@@ -248,7 +242,7 @@
 
             <!-- Pricing Suggestion Results -->
             <div class="col-12 lg:col-4">
-              <Card class="h-full" style="background: white;">
+              <Card class="h-full bg-white">
                 <template #header>
                   <div class="p-3 bg-primary">
                     <h3 class="text-lg font-semibold text-white m-0">Pricing Suggestion</h3>
@@ -285,7 +279,7 @@
                     <!-- <Button label="Export Rate Card" icon="pi pi-download" size="small" outlined class="w-full" /> -->
                   </div>
                   <div v-else class="text-center text-600">
-                    <i class="pi pi-calculator text-6xl mb-3 block" style="color: #E0E0E0;"></i>
+                    <i class="pi pi-calculator text-6xl mb-3 block text-gray-300"></i>
                     <p class="text-sm m-0">Select parameters and click Calculate to see pricing suggestion</p>
                   </div>
                 </template>
@@ -431,3 +425,20 @@ const calculatePricing = () => {
 }
 </script>
 
+<style scoped>
+.bg-gradient-info {
+  background: linear-gradient(135deg, #E7F1FF 0%, #D1E7FF 100%);
+}
+
+.bg-gradient-success {
+  background: linear-gradient(135deg, #D4EDDA 0%, #C3E6CB 100%);
+}
+
+.bg-gradient-neutral {
+  background: linear-gradient(135deg, #F8F9FA 0%, #E9ECEF 100%);
+}
+
+.bg-gradient-light-warning {
+  background: linear-gradient(135deg, #FFF9E6 0%, #FFF3CD 100%);
+}
+</style>

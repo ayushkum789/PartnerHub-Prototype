@@ -1,8 +1,8 @@
 <template>
-  <aside class="surface-section border-right-1 surface-border overflow-y-auto" style="width: 240px; height: 100%;">
-    <div class="px-4 py-3 border-bottom-1 surface-border sticky top-0 surface-section z-1">
+  <aside class="overflow-hidden bg-gray-100" style="width: 15rem;">
+    <div class="px-4 py-3 bg-gray-100">
       <div class="flex align-items-center gap-2">
-        <img src="../assets/img/logo.png" alt="Payliance Logo" style="height: 48px;" />
+        <img src="../assets/img/logo.png" alt="Payliance Logo" class="h-3rem" />
         <span class="text-xl font-semibold text-900">Payliance</span>
       </div>
     </div>
@@ -15,11 +15,10 @@
         <a 
           href="/" 
           @click.prevent="$router.push('/')"
-          class="flex align-items-center gap-3 p-3 border-round no-underline transition-colors transition-duration-150"
+          class="flex align-items-center gap-3 p-3 border-round no-underline transition-colors transition-duration-150 text-sm"
           :class="isActive ? 'surface-100 text-900 font-medium' : 'text-700 hover:surface-100'"
-          style="font-size: 14px;"
         >
-          <i class="pi pi-th-large text-base" :class="isActive ? 'text-primary' : ''" style="width: 20px;"></i>
+          <i class="pi pi-th-large text-base w-1rem" :class="isActive ? 'text-primary' : ''"></i>
           <span>Dashboard</span>
         </a>
       </router-link>
@@ -31,11 +30,10 @@
         <a 
           href="/onboarding" 
           @click.prevent="$router.push('/onboarding')"
-          class="flex align-items-center gap-3 p-3 border-round no-underline transition-colors transition-duration-150"
+          class="flex align-items-center gap-3 p-3 border-round no-underline transition-colors transition-duration-150 text-sm"
           :class="isActive ? 'surface-100 text-900 font-medium' : 'text-700 hover:surface-100'"
-          style="font-size: 14px;"
         >
-          <i class="pi pi-user-plus text-base" :class="isActive ? 'text-primary' : ''" style="width: 20px;"></i>
+          <i class="pi pi-user-plus text-base w-1rem" :class="isActive ? 'text-primary' : ''"></i>
           <span>Onboarding</span>
         </a>
       </router-link>
@@ -47,11 +45,10 @@
         <a 
           href="/sales-enablement" 
           @click.prevent="$router.push('/sales-enablement')"
-          class="flex align-items-center gap-3 p-3 border-round no-underline transition-colors transition-duration-150"
+          class="flex align-items-center gap-3 p-3 border-round no-underline transition-colors transition-duration-150 text-sm"
           :class="isActive ? 'surface-100 text-900 font-medium' : 'text-700 hover:surface-100'"
-          style="font-size: 14px;"
         >
-          <i class="pi pi-chart-line text-base" :class="isActive ? 'text-primary' : ''" style="width: 20px;"></i>
+          <i class="pi pi-chart-line text-base w-1rem" :class="isActive ? 'text-primary' : ''"></i>
           <span>Sales Enablement</span>
         </a>
       </router-link>
@@ -63,11 +60,10 @@
         <a 
           href="/application-center" 
           @click.prevent="$router.push('/application-center')"
-          class="flex align-items-center gap-3 p-3 border-round no-underline transition-colors transition-duration-150"
+          class="flex align-items-center gap-3 p-3 border-round no-underline transition-colors transition-duration-150 text-sm"
           :class="isActive ? 'surface-100 text-900 font-medium' : 'text-700 hover:surface-100'"
-          style="font-size: 14px;"
         >
-          <i class="pi pi-file text-base" :class="isActive ? 'text-primary' : ''" style="width: 20px;"></i>
+          <i class="pi pi-file text-base w-1rem" :class="isActive ? 'text-primary' : ''"></i>
           <span>Application Center</span>
         </a>
       </router-link>
@@ -79,11 +75,10 @@
         <a 
           href="/performance" 
           @click.prevent="$router.push('/performance')"
-          class="flex align-items-center gap-3 p-3 border-round no-underline transition-colors transition-duration-150"
+          class="flex align-items-center gap-3 p-3 border-round no-underline transition-colors transition-duration-150 text-sm"
           :class="isActive ? 'surface-100 text-900 font-medium' : 'text-700 hover:surface-100'"
-          style="font-size: 14px;"
         >
-          <i class="pi pi-chart-bar text-base" :class="isActive ? 'text-primary' : ''" style="width: 20px;"></i>
+          <i class="pi pi-chart-bar text-base w-1rem" :class="isActive ? 'text-primary' : ''"></i>
           <span>Performance</span>
         </a>
       </router-link>

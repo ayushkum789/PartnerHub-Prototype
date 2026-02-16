@@ -1,20 +1,21 @@
 <template>
-  <header class="surface-section border-bottom-1 surface-border sticky top-0 z-5" style="background-color: #ffffff;">
-    <div class="flex justify-content-between align-items-center px-4 py-3">
+  <header class="bg-gray-100 flex align-items-center" style="height: 4.375rem;">
+    <div class="flex justify-content-between align-items-center px-4 w-full">
       <!-- Left Side - Search -->
       <div class="flex align-items-center gap-3 flex-1">
-        <i class="pi pi-search text-500 text-lg"></i>
-        <InputText 
-          placeholder="Search applications, merchants" 
-          class="border-none shadow-none" 
-          style="width: 300px; padding-left: 0;"
-        />
+        <div class="flex align-items-center gap-2 px-3 py-2 bg-white border-round-lg" style="width: 34.375rem;">
+          <i class="pi pi-search text-500"></i>
+          <InputText 
+            placeholder="Search applications, merchants" 
+            class="border-none shadow-none p-0 w-full bg-transparent"
+          />
+        </div>
       </div>
       
       <!-- Right Side - Actions & Profile -->
       <div class="flex align-items-center gap-3">
         <!-- Notification Bell with Badge -->
-        <div class="relative">
+        <!-- <div class="relative">
           <Button 
             icon="pi pi-bell" 
             text 
@@ -24,10 +25,10 @@
             class="p-button-text"
           />
           <Badge value="3" severity="danger" style="position: absolute; top: 4px; right: 4px; min-width: 1rem; height: 1rem; line-height: 1rem; font-size: 0.65rem;" />
-        </div>
+        </div> -->
         
         <!-- Help Button -->
-        <Button 
+        <!-- <Button 
           icon="pi pi-question-circle" 
           text 
           rounded 
@@ -35,19 +36,19 @@
           v-tooltip.bottom="'Help & Support'"
           class="p-button-text"
         />
-        
+         -->
         <!-- Settings Button -->
-        <Button 
+        <!-- <Button 
           icon="pi pi-cog" 
           text 
           rounded 
           severity="secondary"
           v-tooltip.bottom="'Settings'"
           class="p-button-text"
-        />
+        /> -->
         
         <!-- Divider -->
-        <Divider layout="vertical" class="mx-2" style="height: 2rem;" />
+        <!-- <Divider layout="vertical" class="mx-2" style="height: 2rem;" /> -->
         
         <!-- User Profile Section -->
         <div class="flex align-items-center gap-3">
