@@ -12,7 +12,7 @@
       <!-- Quick Stats -->
       <div class="grid mb-4">
         <div class="col-12 sm:col-6 lg:col-3">
-          <Card class="bg-white shadow-1 border-round-lg cursor-pointer hover:shadow-4 transition-all transition-duration-200">
+          <Card class="bg-white shadow-1 border-round-lg cursor-pointer hover:shadow-4 transition-all transition-duration-200 border-left-3 border-blue-600">
             <template #content>
               <div class="flex align-items-center gap-3">
                 <div class="flex align-items-center justify-content-center border-round w-3rem h-3rem bg-blue-50 text-blue-600">
@@ -27,7 +27,7 @@
           </Card>
         </div>
         <div class="col-12 sm:col-6 lg:col-3">
-          <Card class="bg-white shadow-1 border-round-lg cursor-pointer hover:shadow-4 transition-all transition-duration-200">
+          <Card class="bg-white shadow-1 border-round-lg cursor-pointer hover:shadow-4 transition-all transition-duration-200 border-left-3 border-yellow-600">
             <template #content>
               <div class="flex align-items-center gap-3">
                 <div class="flex align-items-center justify-content-center border-round w-3rem h-3rem bg-yellow-50 text-yellow-600">
@@ -42,7 +42,7 @@
           </Card>
         </div>
         <div class="col-12 sm:col-6 lg:col-3">
-          <Card class="bg-white shadow-1 border-round-lg cursor-pointer hover:shadow-4 transition-all transition-duration-200">
+          <Card class="bg-white shadow-1 border-round-lg cursor-pointer hover:shadow-4 transition-all transition-duration-200 border-left-3 border-green-600">
             <template #content>
               <div class="flex align-items-center gap-3">
                 <div class="flex align-items-center justify-content-center border-round w-3rem h-3rem bg-green-50 text-green-600">
@@ -57,7 +57,7 @@
           </Card>
         </div>
         <div class="col-12 sm:col-6 lg:col-3">
-          <Card class="bg-white shadow-1 border-round-lg cursor-pointer hover:shadow-4 transition-all transition-duration-200">
+          <Card class="bg-white shadow-1 border-round-lg cursor-pointer hover:shadow-4 transition-all transition-duration-200 border-left-3 border-blue-600">
             <template #content>
               <div class="flex align-items-center gap-3">
                 <div class="flex align-items-center justify-content-center border-round w-3rem h-3rem bg-blue-50 text-blue-600">
