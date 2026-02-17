@@ -104,25 +104,22 @@
                     </Column>
                     <Column field="merchantName" header="Merchant Name" :sortable="true">
                       <template #body="slotProps">
-                        <div class="flex flex-column gap-1">
-                          <span class="font-semibold text-900">{{ slotProps.data.merchantName }}</span>
-                          <span class="text-xs text-600">{{ slotProps.data.partnerName }}</span>
-                        </div>
+                        <span class="font-semibold text-900">{{ slotProps.data.merchantName }}</span>
+                      </template>
+                    </Column>
+                    <Column field="partnerName" header="Partner Code" :sortable="true">
+                      <template #body="slotProps">
+                        <span class="text-sm text-900">{{ slotProps.data.partnerName }}</span>
                       </template>
                     </Column>
                     <Column field="products" header="Products">
                       <template #body="slotProps">
-                        <div class="flex gap-1 flex-wrap">
-                          <Tag v-for="product in slotProps.data.products" :key="product" :value="product" size="small" />
-                        </div>
+                        <span class="text-sm text-900">{{ slotProps.data.products.join(', ') }}</span>
                       </template>
                     </Column>
                     <Column field="status" header="Status" :sortable="true">
                       <template #body="slotProps">
-                        <Tag 
-                          :value="slotProps.data.status" 
-                          :severity="getStatusSeverity(slotProps.data.status)"
-                        />
+                        <span class="text-sm text-900">{{ slotProps.data.status }}</span>
                       </template>
                     </Column>
                     <Column field="submittedDate" header="Submitted" :sortable="true">
@@ -137,12 +134,12 @@
                     </Column>
                     <Column field="riskTier" header="Risk">
                       <template #body="slotProps">
-                        <Tag :value="`${slotProps.data.riskTier}`" severity="info" size="small" />
+                        <span class="text-sm text-900">{{ slotProps.data.riskTier }}</span>
                       </template>
                     </Column>
                     <Column field="salesforceStage" header="Stage">
                       <template #body="slotProps">
-                        <Tag :value="slotProps.data.salesforceStage" size="small" />
+                        <span class="text-sm text-900">{{ slotProps.data.salesforceStage }}</span>
                       </template>
                     </Column>
                   </DataTable>
@@ -150,82 +147,54 @@
               </template>
             </Card>
 
-            <!-- Application Needing Attention -->
-            <Card>
-              <template #header>
-                <div class="p-3">
-                  <h3 class="text-lg font-semibold text-900 m-0">Application Needing Attention</h3>
-                  
-                </div>
-              </template>
-              <template #content>
-                <Card 
-                  class="cursor-pointer hover:shadow-3 transition-all transition-duration-200 bg-gradient-warning" style="margin-top: -2rem;"
-                >
+            <!-- Two Column Layout for Application Needing Attention and Submit a Paper App -->
+            <div class="grid">
+              <!-- Application Needing Attention -->
+              <div class="col-12 lg:col-6">
+                <Card class="h-full bg-gradient-warning">
+                  <template #header>
+                    <div class="p-3" >
+                      <h3 class="text-lg font-semibold text-900 m-0">Application Needing Attention</h3>
+                    </div>
+                  </template>
                   <template #content>
-                    <div @click="toggleAttentionList" class="flex align-items-center gap-3" style="margin-top: -2rem;">
+                    <div class="flex align-items-center gap-3" style="margin-top: -2rem;">
                       <div 
                         class="flex align-items-center justify-content-center border-round w-3rem h-3rem flex-shrink-0 bg-yellow-50 text-yellow-600"
                       >
                         <i class="pi pi-exclamation-triangle text-2xl"></i>
                       </div>
-                      <div class="flex-1">
+                      <div class="flex-1" style="margin-top: -1.75rem;">
                         <h4 class="text-xl font-bold text-900 mb-1">2 Applications Needing Attention</h4>
                         <p class="text-sm text-600 m-0">Click to view filtered list</p>
-                      </div>
-                      <i :class="showAttentionList ? 'pi pi-chevron-up' : 'pi pi-chevron-down'" class="text-2xl text-600"></i>
-                    </div>
-
-                    <div v-if="showAttentionList" class="mt-4 pt-3 border-top-1 surface-border" >
-                      <h4 class="text-base font-semibold text-900 mb-3">Filtered List Sample:</h4>
-                      <div class="flex flex-column gap-2">
-                        <div 
-                          v-for="alert in attentionAlerts" 
-                          :key="alert.id" 
-                          class="flex justify-content-between align-items-center p-3 border-round bg-white shadow-1 hover:shadow-3 transition-all transition-duration-200 cursor-pointer"
-                        >
-                          <div class="flex align-items-center gap-3" style="margin-top: -1.5rem;">
-                            <div 
-                              class="flex align-items-center justify-content-center border-round w-2rem h-2rem flex-shrink-0 bg-yellow-50 text-yellow-600"
-                            >
-                              <i :class="`pi ${alert.icon} text-lg`"></i>
-                            </div>
-                            <div>
-                              <h5 class="font-semibold text-900 mb-1">{{ alert.appId }} – {{ alert.merchantName }}</h5>
-                              <p class="text-sm text-600 m-0">{{ alert.issue }}</p>
-                            </div>
-                          </div>
-                          <Button label="Review" size="small" outlined />
-                        </div>
                       </div>
                     </div>
                   </template>
                 </Card>
-              </template>
-            </Card>
+              </div>
 
-            <!-- Submit a Paper App -->
-            <Card class="bg-gradient-info">
-              <template #header>
-                <div class="p-3">
-                  <h3 class="text-lg font-semibold text-900 m-0">Submit a Paper App</h3>
-                </div>
-              </template>
-              <template #content>
-                <div class="flex justify-content-between align-items-center"style="margin-top: -2rem;">
-                  <div class="flex-1">
-                    
-                    <div class="flex gap-2">
-                      <Button label="Submit Paper App" icon="pi pi-external-link" />
-                      <Button label="Upload Scanned Documents" icon="pi pi-upload" outlined />
+              <!-- Submit a Paper App -->
+              <div class="col-12 lg:col-6">
+                <Card class="h-full bg-gradient-info">
+                  <template #header>
+                    <div class="p-3">
+                      <h3 class="text-lg font-semibold text-900 m-0">Submit a Paper App</h3>
                     </div>
-                  </div>
-                  <div class="hidden lg:block">
-                    <i class="pi pi-file-import text-9xl text-blue-600 opacity-10"></i>
-                  </div>
-                </div>
-              </template>
-            </Card>
+                  </template>
+                  <template #content>
+                    <div class="flex justify-content-between align-items-center" style="margin-top: -2rem;">
+                      <div class="flex-1">
+                        <div class="flex gap-2">
+                          <Button label="Submit Paper App" icon="pi pi-external-link" />
+                          <Button label="Upload Scanned Documents" icon="pi pi-upload" outlined />
+                        </div>
+                      </div>
+                      
+                    </div>
+                  </template>
+                </Card>
+              </div>
+            </div>
           </div>
         </template>
       </Card>
@@ -248,27 +217,26 @@
             </template>
             <template #content>
               <div class="flex justify-content-between align-items-center" style="margin-top: -3rem;">
-                <div class="flex-1">
-                 
-                  
-                  <div class="flex flex-column gap-3 max-w-30rem">
-                    
-                    
-                    <div class="flex flex-column gap-2">
-                     
-                      <div class="p-4 border-2 border-dashed surface-border border-round text-center cursor-pointer hover:surface-hover">
-                        <i class="pi pi-cloud-upload text-4xl text-primary mb-2"></i>
-                        <p class="text-sm text-600 m-0">Click to upload or drag and drop</p>
-                        <p class="text-xs text-500 m-0 mt-1">PDF, DOC, DOCX, JPG, PNG (Max 10MB)</p>
+                 <div class="flex-1">
+                        <div class="flex flex-column gap-3">
+                          <div>
+                            <label class="block text-900 font-medium mb-2">Select Application</label>
+                            <Dropdown 
+                              v-model="selectedApplication" 
+                              :options="applicationOptions" 
+                              optionLabel="label" 
+                              placeholder="Search by Application ID or Merchant Name" 
+                              filter
+                              class="w-full"
+                            />
+                          </div>
+                          <div class="flex gap-2">
+                            <Button label="Submit Documents" icon="pi pi-external-link" :disabled="!selectedApplication" />
+                            <Button label="Upload Scanned Documents" icon="pi pi-upload" outlined :disabled="!selectedApplication" />
+                          </div>
+                        </div>
                       </div>
-                    </div>
-
-                    <Button label="Submit Documents" icon="pi pi-check" class="w-full" />
-                  </div>
-                </div>
-                <div class="hidden lg:block">
-                  <i class="pi pi-upload text-9xl text-yellow-600 opacity-20"></i>
-                </div>
+                
               </div>
             </template>
           </Card>
@@ -282,18 +250,13 @@
 import { ref } from 'vue'
 import DataTable from 'primevue/datatable'
 import Column from 'primevue/column'
-
-const showAttentionList = ref(false)
-
-const toggleAttentionList = () => {
-  showAttentionList.value = !showAttentionList.value
-}
+import Dropdown from 'primevue/dropdown'
 
 const applications = ref([
   {
     id: 'APP-10452',
     merchantName: 'ABC Retail LLC',
-    partnerName: 'Partner Code: P-1234',
+    partnerName: 'P-1234',
     products: ['ACH', 'RDC'],
     status: 'In Review',
     submittedDate: '12 Jan 2026',
@@ -304,7 +267,7 @@ const applications = ref([
   {
     id: 'APP-10447',
     merchantName: 'Sunrise Hospitality',
-    partnerName: 'Partner Code: P-5678',
+    partnerName: 'P-1234',
     products: ['ACH'],
     status: 'Needs Information',
     submittedDate: '10 Jan 2026',
@@ -315,7 +278,7 @@ const applications = ref([
   {
     id: 'APP-10433',
     merchantName: 'TravelNest Solutions',
-    partnerName: 'Partner Code: P-9012',
+    partnerName: 'P-1234',
     products: ['ACH', 'RCC'],
     status: 'Needs Information',
     submittedDate: '08 Jan 2026',
@@ -326,7 +289,7 @@ const applications = ref([
   {
     id: 'APP-10420',
     merchantName: 'Tech Solutions Inc',
-    partnerName: 'Partner Code: P-3456',
+    partnerName: 'P-1234',
     products: ['RDC'],
     status: 'Approved',
     submittedDate: '05 Jan 2026',
@@ -337,7 +300,7 @@ const applications = ref([
   {
     id: 'APP-10411',
     merchantName: 'Global Trade Corp',
-    partnerName: 'Partner Code: P-7890',
+    partnerName: 'P-1234',
     products: ['ACH', 'RDC', 'RCC'],
     status: 'Pending',
     submittedDate: '03 Jan 2026',
@@ -365,6 +328,8 @@ const attentionAlerts = ref([
     color: '#DC3545'
   }
 ])
+
+const selectedApplication = ref(null)
 
 const applicationOptions = ref([
   { label: 'APP-10452 - ABC Retail LLC', value: 'APP-10452' },

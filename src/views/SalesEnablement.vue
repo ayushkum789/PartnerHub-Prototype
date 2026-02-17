@@ -94,7 +94,7 @@
           <div class="grid" style="margin-top: -2.5rem;">
             <!-- Vertical One-Pagers -->
             <div class="col-12 sm:col-6 md:col-4">
-              <Card class="h-full cursor-pointer hover:shadow-4 transition-all transition-duration-200 hover:scale-105" v-tooltip.top="'Click to Download '">
+              <Card class="h-full cursor-pointer hover:shadow-4 transition-all transition-duration-200 hover:scale-105 border-left-3 border-purple-600" v-tooltip.top="'Click to Download '">
                 <template #content>
                   <div class="flex flex-column align-items-center text-center gap-3">
                     <div 
@@ -114,7 +114,7 @@
 
             <!-- ACH 101 -->
             <div class="col-12 sm:col-6 md:col-4">
-              <Card class="h-full cursor-pointer hover:shadow-4 transition-all transition-duration-200 hover:scale-105" v-tooltip.top="'Click to Download '">
+              <Card class="h-full cursor-pointer hover:shadow-4 transition-all transition-duration-200 hover:scale-105 border-left-3 border-green-600" v-tooltip.top="'Click to Download '">
                 <template #content>
                   <div class="flex flex-column align-items-center text-center gap-3">
                     <div 
@@ -133,7 +133,7 @@
 
             <!-- Campaign Templates -->
             <div class="col-12 sm:col-6 md:col-4">
-              <Card class="h-full cursor-pointer hover:shadow-4 transition-all transition-duration-200 hover:scale-105" v-tooltip.top="'Click to Download '">
+              <Card class="h-full cursor-pointer hover:shadow-4 transition-all transition-duration-200 hover:scale-105 border-left-3 border-orange-600" v-tooltip.top="'Click to Download '">
                 <template #content>
                   <div class="flex flex-column align-items-center text-center gap-3">
                     <div 
